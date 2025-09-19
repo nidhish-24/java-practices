@@ -1,0 +1,286 @@
+day 8
+
+
+2.Create a class Rectangle with attributes length and width. Write a method to calculate and return the area of the rectangle. Instantiate an object of the Rectangle class, set the values of length and width, and display the area.
+
+
+ans:
+
+
+import java.util.*;
+
+class Rectangle{
+    
+    int area1;
+    
+    void area(int len1, int wid1){
+        area1 = len1*wid1;
+        this.out();
+    }
+    
+    void out(){
+        System.out.println( "area = " +area1);
+    }
+}
+public class main{
+    public static void main(String[] args){
+        Scanner s = new Scanner(System.in);
+        int length = s.nextInt();
+        int width = s.nextInt();
+        Rectangle r = new Rectangle();
+        r.area(length,width);
+    }
+}
+
+
+
+INHERITANCE CONCEPT
+
+
+
+class GF{ ------------------------------------------------>class name GF
+    void silver(){---------------------------------------->Method name silver 
+        System.out.println("SILVER");
+    }
+    
+}
+class F extends GF{
+    void gold(){
+        System.out.println("GOLD");
+    }
+}
+
+class S extends F{
+    void love(){
+        System.out.println("LOVE");
+    }
+}
+public class main{
+    public static void main(String[] args){
+        
+        S ob = new S();  ---------------------> only one object is created that is child class so that it can access the all parent class here i didn't defined for F and GF but also it executes .
+        ob.gold();
+        ob.silver();
+        ob.love();
+    }
+}
+
+
+
+CONSTRUCTER CONCEPT 
+
+
+class GF{ ------------------------------------------------>class name GF 
+     GF(){------------------------------------------------>Method name GF also should not use return type like VOID for the constructor
+        System.out.println("SILVER");
+    }
+    
+}
+class F extends GF{
+     F(){
+        System.out.println("GOLD");
+    }
+}
+
+class S extends F{
+     S(){
+        System.out.println("LOVE");
+    }
+}
+public class main{
+    public static void main(String[] args){
+        
+        S ob = new S(); ------------------------------------> here we use constructor which the class and the method name are same so we don't want call the object just create object ob with the child class to call all the parent class .
+        //ob.gold();
+       // ob.silver();
+        //ob.love();
+    }
+}
+
+
+MULTILEVEL INHERITANCE
+
+
+import java.util.*;
+class Parent{
+    int n1;
+    int n2;
+    
+    void add(int x, int y){
+        this.n1=x;
+        this.n2=y;
+        System.out.println(n1+n2);
+    }
+}
+
+class child1 extends Parent{---------------------------->child1 calls parent
+    void sub(int x,int y){
+        n1=x;
+        n2=y;
+        System.out.println(n1-n2);
+    }
+}
+class child2 extends child1{ ------------------------------>child2 calls child1
+    void mul(int x,int y){
+        n1=x;
+        n2=y;
+        System.out.println(n1*n2);
+    }
+}
+public class main{
+    public static void main(String[] args){
+        Scanner s = new Scanner(System.in);
+        int a =s.nextInt();
+        int b=s.nextInt();
+        child2  c = new child2(); -------------------------------> child2 is only called 
+        c.mul(a,b);----------------------------------------------> we need to define the method because there is no constructor used here.
+        c.sub(a,b);
+        c.add(a,b);
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+POLYMORPHISM 
+
+
+METHOD OVERRIDING------------------------------->different class with same parameter  and same function or method name.
+
+
+import java.util.*;
+
+class MAT{------------------------------------------------------> PARENT CLASS
+    public void fun1(int a , int b){
+        int add = a+b;
+        System.out.println(add);
+    }
+    
+}
+class MUL extends MAT{----------------------------------------->CHILD CLASS
+    public void fun1(int a,int b){
+        int mul = a*b;
+        System.out.println(mul);
+    }
+}
+public class Main{
+public static void main(String[] args){
+    Scanner s = new Scanner(System.in);
+    int a = s.nextInt(); 
+    int b = s.nextInt();
+    
+    
+   MAT ob = new MUL(); --------------------------------------> here we merge the parent and child class while calling object -> which leads to overriding it actually print a*b but if we need to access parent class call the parent class --> [MAT ob = new MAT();]
+   ob.fun1(a,b);
+   
+} 
+    
+}
+
+
+
+METHOD OVERLOADING----------------------------------------->same method or function name with different parameter and also with same class.
+
+import java.util.*;
+
+class MAT{
+    
+    int calc(int a){------------------------------------------->method name - clac---------->same method name 
+        return (a*a);
+        
+    }
+     int calc(int a, int b){----------------------------------->method name - calc----------> ''
+        return (a%b);
+    }
+    double calc(float a , float b){---------------------------->method name -calc-----------> ''
+        return (a/b);
+    }
+}
+public class Main{
+public static void main(String[] args){
+    Scanner s = new Scanner(System.in);
+    int a = s.nextInt(); 
+    int b = s.nextInt();
+    
+    MAT m = new MAT();
+    System.out.println(m.calc( a, b));
+  } 
+}
+
+
+
+
+
+
+
+
+ABSTRACT CLASS 
+
+
+
+abstract class Icecream{----------------------------------------------------------->abstract keyword
+    
+    void flavour(){
+        System.out.println("chco chips");
+    }
+}
+
+class Vannila extends Icecream{----------------------------------------------------->child class extends abstract class
+    void topping(){
+        System.out.println("your order ready......");
+    }
+}
+public class Main{
+public static void main(String[] args){
+   
+    Vannila ob = new Vannila();----------------------------------------------------->creating object of child class so that we can access the abstract class
+    ob.topping();
+    
+  } 
+}
+
+
+ABSTRACT METHOD 
+
+
+abstract class Icecream{
+    
+    abstract void fill();----------------------------> here we declared the abstract method but we can give the define here.
+    
+    void flavour(){
+        System.out.println("heyy...");
+    }
+}
+
+class Vannila extends Icecream{-----------------------------------------> here it extends with the abstract class ice-cream we need to define its abstract method .
+    void topping(){
+        System.out.println("your order ready......");
+        
+    }
+    void fill(){-------------------------------------------------------------> abstract method defined here 
+        System.out.println("yehhh.....");
+    }
+}
+class choclate extends Vannila{-----------------------------------------------------> here it doesn't extends with the abstract class so we don't need to define its method 
+    void filled(){
+        System.out.println("Fill the choclate syrp...");
+    }
+}
+public class Main{
+public static void main(String[] args){
+   
+    Vannila ob = new Vannila();
+    choclate s =new choclate();
+    ob.topping();
+    s.filled();
+    ob.flavour();
+    
+  } 
+}

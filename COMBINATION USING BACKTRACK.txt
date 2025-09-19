@@ -1,0 +1,30 @@
+COMBINATION USING BACKTRACK ALSO DAY 16
+
+import java.util.ArrayList;
+import java.util.*;
+public class Main
+{
+    
+    static void backtrack(char[] ch,int ind,int r,List<Character>li){
+        if(li.size()==r){
+            System.out.println(li);
+            return;
+        }
+        
+        for(int i=ind;i<ch.length;i++){
+            li.add(ch[i]);
+            backtrack(ch,i+1,r,li);
+            li.remove(li.size()-1);
+        }
+    }
+    public static void main(String[] args) {
+	 char ch [] = new char[]{'A','B','C'};
+	 List<Character> a = new ArrayList<>();
+	 int r=2;
+	 backtrack(ch,0,r,a);
+	 
+	}
+
+}
+
+

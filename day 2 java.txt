@@ -1,0 +1,107 @@
+day 2 java
+
+import java.util.*;
+class Main{
+    public static void main(String[] args){
+        Scanner s = new Scanner(System.in);
+        int n1 = s.nextInt();
+        double sq = n1*n1;
+        double cube = n1*n1*n1;
+        double sqrt = Math.sqrt(n1);
+        System.out.println(sq);
+        System.out.println(cube);
+        System.out.println(sqrt);
+    }
+}
+
+
+
+
+import java.util.*;
+class Main {
+    public static void main(String[] a) {
+        Scanner s = new Scanner(System.in);
+         int n1 = s.nextInt();
+         int n2 = s.nextInt();
+         int n3 = s.nextInt();
+        
+        
+        
+        
+        System.out.println((n1>n2&&n1>n3)? "A1 max" : (n2>n1 && n2>n3)? "A2 Max" : "A3 MAx" );
+    }
+
+}
+
+
+conversion of hexadecimal
+
+import java.util.Scanner;
+class Main{
+    public static void main(String[] args){
+        Scanner s = new Scanner(System.in);
+        int n = s.nextInt();
+        System.out.println(Integer.toHexString(n));
+       // System.out
+    }
+}
+
+power
+ 
+import java.util.Scanner;
+class Main{
+    public static void main(String[] args){
+        Scanner s = new Scanner(System.in);
+        double n = s.nextDouble();
+         double m = s.nextDouble();
+         
+         double res = Math.pow(n,m);
+         System.out.println(res);
+        
+       // System.out
+    }
+}
+
+import java.util.Scanner;
+class Main{
+    public static void main(String[] args){
+        Scanner s = new Scanner(System.in);
+        double d1 = s.nextDouble();
+        double side = Math.sqrt(3)*d1;
+        double len = 3*side;
+        double bre = 4*d1;
+        
+        System.out.println(side);
+        System.out.printf("%.2f\n",len);
+        System.out.println(bre);
+       // System.ou9
+    }
+}
+
+
+import java.util.Scanner;
+class Main{
+    public static void main(String[] args){
+        Scanner s = new Scanner(System.in);
+        int tot = s.nextInt();
+        int day1 = (2*tot)/7;
+        int day2 = 2*day1;
+        int day3 = day1/2;
+        
+        System.out.println(day1);
+         
+         System.out.println(day2);System.out.println(day3);
+          }
+}
+
+import java.util.Scanner;
+public class Main 
+{
+    public static void main(String[] args) 
+    {
+       Scanner s = new Scanner(System.in);
+       String n = s.nextLine(); 
+       Long d=Long.parseLong(n.substring(2),16);
+       System.out.print(d);
+    }
+}

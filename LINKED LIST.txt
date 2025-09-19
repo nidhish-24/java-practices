@@ -1,0 +1,288 @@
+LINKED LIST 
+
+SEACHING AN ELEMNENT USING LINKED LIST
+
+class LL{
+    Node start;
+    class Node{
+        int data;
+        Node next;
+        Node(int d ){
+            data = d;
+            next = null;
+        }
+    }
+    
+     public void end(int v){
+            Node newNode = new Node(v); 
+            if(start==null){
+                start =  newNode;
+                return;
+            }
+            Node tptr = start;
+            while(tptr.next!=null){
+                tptr = tptr.next;
+            }
+            tptr.next = newNode; 
+        }
+    
+    public int search(int v){
+        
+        Node tptr = start ;
+        int i=0;
+        while(tptr!=null){
+            i++;
+            if(tptr.data==v){
+                return i;
+            }
+            tptr = tptr.next;
+            }
+            return -1;
+        }
+    
+
+public void display(){
+            Node tptr = start;
+            while(tptr!=null){
+                System.out.print(tptr.data+" ");
+                tptr= tptr.next;
+            }
+        }
+}          
+        public class Main{
+            public static void main(String[] args){
+              LL list = new LL();
+              
+               list.end(20);
+               list.end(30);
+               list.end(50);
+               list.end(70);
+             System.out.print(list.search(70));
+            }
+}
+
+
+
+
+IF SEARCH ELEMENT IS FOUND MOVE IT TO THE FRONT
+
+
+class LL{
+    Node start;
+    class Node{
+        int data;
+        Node next;
+        Node(int d ){
+            data = d;
+            next = null;
+        }
+    }
+    
+     public void end(int v){
+            Node newNode = new Node(v); 
+            if(start==null){
+                start =  newNode;
+                return;
+            }
+            Node tptr = start;
+            while(tptr.next!=null){
+                tptr = tptr.next;
+            }
+            tptr.next = newNode; 
+        }
+    
+    public boolean search(int v){
+        if(start==null) return false;
+        if(start.data==v) return true;
+    Node previous = start;
+    Node current = start.next;
+    while(current!=null){
+        if(current.data==v){
+           previous.next= current.next;
+           current.next= start;
+            start = current;
+            return true;
+            
+        }
+    previous= current;
+    current=current.next;
+    }
+    return false;
+        
+    }
+    
+    
+
+public void display(){
+            Node tptr = start;
+            while(tptr!=null){
+                System.out.print(tptr.data+" ");
+                tptr= tptr.next;
+            }
+           
+        }
+}          
+        public class Main{
+            public static void main(String[] args){
+              LL list = new LL();
+              
+               list.end(20);
+               list.end(30);
+               list.end(50);
+               list.end(70);
+               list.search(70);
+                
+                list.display();
+            }
+}
+
+
+
+
+
+
+
+
+
+
+DELETE THE ELEMENT IN THE LINKEDLIST
+
+class LL{
+    Node start;
+    class Node{
+        int data;
+        Node next;
+        Node(int d ){
+            data = d;
+            next = null;
+        }
+    }
+     public void end(int v){
+            Node newNode = new Node(v); 
+            if(start==null){
+                start =  newNode;
+                return;
+            }
+            Node tptr = start;
+            while(tptr.next!=null){
+                tptr = tptr.next;
+            }
+            tptr.next = newNode; 
+        }
+    
+    public boolean search(int v){
+        if(start==null) return false;
+        if(start.data==v) return true;
+    Node previous = start;
+    Node current = start.next;
+    while(current!=null){
+        if(current.data==v){
+           previous.next= current.next;
+           current.next= start;
+            start = current;
+            return true;
+            
+        }
+    previous= current;
+    current=current.next;
+    }
+    return false;
+        
+    }
+    
+    public boolean delete(int v){
+        if(start==null) return false;
+        if(start.data==v) return true;
+    Node previous = start;
+    Node current = start.next;
+    while(current!=null){
+        if(current.data==v){
+           previous.next= current.next;
+          
+            return true;
+            
+        }
+    previous= current;
+    current=current.next;
+    }
+    return false;
+        
+    }
+    
+
+public void display(){
+            Node tptr = start;
+            while(tptr!=null){
+                System.out.print(tptr.data+" ");
+                tptr= tptr.next;
+            }
+           
+        }
+}          
+        public class Main{
+            public static void main(String[] args){
+              LL list = new LL();
+               list.end(20);
+               list.end(30);
+               list.end(50);
+               list.end(70);
+               list.end(80);
+               list.end(90);
+               list.end(78);
+               list.delete(80);  
+                list.display();
+            }
+}
+
+
+
+MAXIMUM ELEMENT IN A LINKED LIST
+
+
+ public int max(){
+        Node tptr = start;
+        int max =start.data ;
+        while(tptr!=null){
+            if(tptr.data>max){
+                max = tptr.data;
+                
+            }
+            tptr = tptr.next;
+        }
+        return max;
+    }
+  public class Main{
+            public static void main(String[] args){
+              LL list = new LL();
+               list.end(20);
+               list.end(30);
+               list.end(50);
+               list.end(1000);
+               list.end(80000);
+               list.end(90);
+               list.end(78);
+        
+                list.display();
+                
+                System.out.println();
+                System.out.println(list.max());
+            }
+}
+    
+
+DESCENDING OREDER CHECKING IN LINKED LIST
+
+  public boolean des(){
+        boolean d = true;
+        Node tptr = start;
+        while(tptr.next!=null){
+            if(tptr.data < tptr.next.data){
+                return false;
+            }
+            tptr=tptr.next;
+        }
+        return true;
+    }
+    
+
+    

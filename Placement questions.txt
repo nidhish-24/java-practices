@@ -1,0 +1,41 @@
+Placement questions
+difference between method overloading--(compile time) and method overriding(run time) ----> two types of polymorphism
+what is the use of "this" keyword - to call the method  from the already existed method ex=  this.a()  
+4 types of access specifier - public , private , protected , default
+encapsulation - private variable only declared access by public getters or setters method . it will protect data from unauthorized access .
+Inheritance - java doesn't support multiple inheritance . because ambiguity will arise so it will be not supported
+types of inheritance in java - single, multi-level , hierarchal , hybrid inheritances.
+extends keyword - extends from child class to parent class only not from parent class to child class.
+EASY METHOD - to convert integer to string and to store in array (""+value);
+difference between final , finalize, finnaly.
+hr round - chota bheem and chutki bheem alone took 15 days , chutki alone 20 days bheem alone 
+All types of prime question which includes addition of prime pair to a target = > 20 = 3,17 - 13,7 
+ counting prime in this algorithm Sieve of Eratosthenes 
+class Solution {
+    public int countPrimes(int n) {
+        if (n <= 2) return 0;
+
+        boolean[] isPrime = new boolean[n];
+        Arrays.fill(isPrime, true);
+        isPrime[0] = isPrime[1] = false;
+
+        for (int i = 2; i * i < n; i++) {
+            if (isPrime[i]) {
+                for (int j = i * i; j < n; j += i) {
+                    isPrime[j] = false;
+                }
+            }
+        }
+
+        int count = 0;
+        for (boolean prime : isPrime) {
+            if (prime) count++;
+        }
+        return count;
+    }
+}
+
+
+Aptitude topics
+
+TIME AND WORK , PERCENTAGE , TIME SPEED DISTANCE 

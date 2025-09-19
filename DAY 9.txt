@@ -1,0 +1,171 @@
+DAY 9
+
+
+
+ABSTRACT CLASS 
+
+
+
+abstract class Icecream{----------------------------------------------------------->abstract keyword
+    
+    void flavour(){
+        System.out.println("chco chips");
+    }
+}
+
+class Vannila extends Icecream{----------------------------------------------------->child class extends abstract class
+    void topping(){
+        System.out.println("your order ready......");
+    }
+}
+public class Main{
+public static void main(String[] args){
+   
+    Vannila ob = new Vannila();----------------------------------------------------->creating object of child class so that we can access the abstract class
+    ob.topping();
+    
+  } 
+}
+
+
+ABSTRACT METHOD 
+
+
+abstract class Icecream{
+    
+    abstract void fill();----------------------------> here we declared the abstract method but we can give the define here.
+    
+    void flavour(){
+        System.out.println("heyy...");
+    }
+}
+
+class Vannila extends Icecream{-----------------------------------------> here it extends with the abstract class ice-cream we need to define its abstract method .
+    void topping(){
+        System.out.println("your order ready......");
+        
+    }
+    void fill(){-------------------------------------------------------------> abstract method defined here 
+        System.out.println("yehhh.....");
+    }
+}
+class choclate extends Vannila{-----------------------------------------------------> here it doesn't extends with the abstract class so we don't need to define its method 
+    void filled(){
+        System.out.println("Fill the choclate syrp...");
+    }
+}
+public class Main{
+public static void main(String[] args){
+   
+    Vannila ob = new Vannila();
+    choclate s =new choclate();
+    ob.topping();
+    s.filled();
+    ob.flavour();
+    
+  } 
+}
+
+
+
+INTERFACE CLASS AND METHOD 
+
+EXAMPLE 1 : 
+
+interface Icecream{--------------------------------------------------> HERE WE DEFINE THE METHOD AS INTERFACE
+    void fill();-----------------------------------------------------> IT CONSIDERS THIS AS THE ABSTARCT METHOD SO WE CANNOT DEFINE HERE
+}
+
+class choclate implements Icecream{
+    public void fill(){-----------------------------------------------> PUBLIC MUST BE USED IN Abstract class the abstract method is defined here.
+        System.out.println("hellooo......");
+    }
+}
+
+
+public class Main{
+public static void main(String[] args){
+   
+   choclate ob = new choclate();
+   ob.fill();
+    
+    
+  } 
+}
+
+EXAMPLE 2 
+
+
+interface Icecream{
+  default void fill(){---------------------------------------------> while giving default we can access the abstract method and takes it as the normal method
+       System.out.println("hi.........");
+   }
+}
+
+class choclate implements Icecream{
+    public void flavour(){
+        System.out.println("hellooo......");
+    }
+}
+
+
+public class Main{
+public static void main(String[] args){
+   
+   choclate ob = new choclate();
+   ob.flavour();
+   ob.fill();
+   
+    
+    
+  } 
+}
+
+
+
+EXAMPLE PROGRAM FOR INTERFACE
+
+
+interface Parent{
+ void add(int x,int y);
+}
+class child1 implements Parent{
+    
+   public void add(int x, int y){
+        System.out.println(x+y);
+    }
+    
+   public void sub(int x, int y){
+        System.out.println(x-y);
+    }
+}
+ interface child2 extends Parent{
+    
+      void mul(int x,int y);
+   
+}
+class child3 extends child1 implements child2{
+    
+    
+        public void mul(int x, int y){
+        System.out.println(x*y);
+    }
+   public void div(int x,int y){
+        System.out.println(x/y);
+        
+    }
+}
+
+
+public class Main{
+public static void main(String[] args){
+    
+    int a = 10,b=20;
+    child3 ob = new child3();
+    child1 s = new child1();
+    ob.mul(a,b);
+    ob.div(a,b);
+    s.add(a,b);
+    s.sub(a,b);
+  } 
+}

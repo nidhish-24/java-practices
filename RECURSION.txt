@@ -1,0 +1,125 @@
+RECURSION 
+
+fibonocci series
+
+import java.util.*;
+public class Main
+{
+    static int fibo(int n){
+        if(n==0||n==1) 
+        return n;
+        return fibo(n-1)+fibo(n-2);
+    }
+	public static void main(String[] args) {
+	    Scanner s = new Scanner(System.in);
+	    int n = s.nextInt();
+	    System.out.print(fibo(n));
+}
+}
+
+FACTORIAL USING RECURSION
+
+import java.util.*;
+public class Main
+{
+    static int fact(int n){
+        if(n==0||n==1) 
+        return 1;
+        return n*fact(n-1);
+    }
+	public static void main(String[] args) {
+	    Scanner s = new Scanner(System.in);
+	    int n = s.nextInt();
+	    System.out.print(fact(n));
+}
+}
+
+
+ADDING EVEN NUMBERS USING RECURSION
+
+public class Main{
+
+static int count(int a,int sum){
+    if(a<0) return sum;
+    if(a%2==0){
+        sum+=a;
+        return count(a-2,sum);
+    }
+    else{
+    return count(a-1,sum);
+}
+}
+	public static void main(String[] args) {
+	
+
+	int n = 24;
+	int sum =0;
+	sum = count(n,sum);
+	System.out.println(sum);
+	}
+}
+
+LARGEST INTEGER IN ARRAY USING RECURSION
+
+
+public class Main{
+
+static int count(int arr[],int max,int n){
+    if(n<0){
+        return max;
+    }
+    if(arr[n]>max){
+        max = arr[n];
+       }
+    return count(arr,max,n-1);
+}
+	public static void main(String[] args) {
+	
+
+	int arr[] = new int[]{1,22,25,22,125,26};
+	int max =0,n=5,ele=0;
+     max =count(arr,max,n);
+     System.out.println(max);
+	}
+}
+
+
+FINDING TARGERT ELEMENT USING RECURSION
+
+public class Main{
+
+static int count(int arr[],int tar,int ele,int n){
+    if(n<0){
+        return ele;
+    }
+    if(arr[n]==tar){
+        ele++;
+       }
+    return count(arr,tar,ele,n-1);
+}
+	public static void main(String[] args) {
+	
+
+	int arr[] = new int[]{1,22,25,22,25,26};
+	int tar =25,n=5,ele=0;+
+     ele =count(arr,tar,ele,n);
+     System.out.println(ele);
+	}
+}
+
+
+MCCRATHY 91 FUNCTION
+
+class Main{
+static int fun(int n){
+if(n>100){
+return n-10;}
+return fun(fun(n+11));
+}
+public static void main(String[] args){
+int r ;
+r= fun(99);
+System.out.println(r);
+}
+
+}

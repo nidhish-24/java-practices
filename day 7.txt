@@ -1,0 +1,49 @@
+day 7
+
+2d array of printing diagonals
+
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+      Scanner s = new Scanner(System.in);   
+        int x = s.nextInt();
+        int y = s.nextInt();
+        int arr[][] = new int[x][y];
+        
+        for(int i=0;i<x;i++){
+            for(int j=0;j<y;j++){
+                arr[i][j]=s.nextInt();
+            }
+        }
+        
+        for(int i=0;i<x;i++){
+            for(int j=0;j<y;j++){
+                if(i+j==x-1){
+                    System.out.print(arr[i][j]+" ");
+                }
+            }
+        }
+	}
+}
+
+
+
+ARRAY LIST 
+
+ArrayList<Integer> BIT = new ArrayList<>();
+for(int i=0;i<5;i++){
+BIT.add(s.nextInt());
+}
+we can remove the values by using              BIT.remove(index);
+
+BIT.add(value); - add the value
+BIT.clear();  -  clear all the values in the arraylist
+BIT.size(); - return size of the array list
+BIT.isEmpty(); - check whether the list is empty and return the Boolean true or false
+BIT.indexOf(value); - find the index of the value
+BIT.get() - print the value
+BIT.set(Index,value) - set the value in the array list to modify
+BIT.contains() - check whether it contains the value 
+Collections.rotate(BIT,2) - the value 2 defines the no. of rotations
+Collections.sort(BIT) -  sorts in the ascending order

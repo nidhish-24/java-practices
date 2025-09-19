@@ -1,0 +1,23 @@
+DAY 11
+
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+	    Scanner s = new Scanner(System.in);
+	    int a = s.nextInt();
+	    int b = s.nextInt();
+	    try{----------------------------------------------------->if the block contains error if(10/0)
+	        System.out.println(a/b);
+	        }
+	   catch(Exception k){-------------------------------------->this block will execute if only the try block contains error 
+	       System.out.println("Error");
+	   }
+	   finally{------------------------------------------------->this block will always execute irrespective of the error  
+		System.out.println("Successfully excecuted");
+	}
+	}
+}
+
+
+Final is the keyword that we can not over ride over it

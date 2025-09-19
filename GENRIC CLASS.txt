@@ -1,0 +1,90 @@
+GENRIC CLASS
+
+class BIT<T>{-------------------------------------------------------> declaring a that we can use it with any data type
+    private T val;
+    public void set(T val){
+        this.val=val;
+    }
+    public T get(){
+        return val;
+    }
+}   
+public class Main{
+	public static void main(String[] args) {
+	 BIT<String> ob = new BIT<>();----------------------------->String
+	 ob.set("nidhish");
+	 System.out.println(ob.get());
+	 
+	 BIT<Integer> ob1 = new BIT<>();--------------------------->int
+	 ob1.set(2422);
+	 System.out.println(ob1.get());
+	 
+	 
+	 BIT<Character> ob2 = new BIT<>();------------------------->char
+	 ob2.set('p');
+	 System.out.println(ob2.get());
+	}
+}
+
+
+
+ADDITION OF TWO NUMBERS USING GENRI DATA TYPE
+
+class BIT<N extends Number,T extends Number>{
+    private N val;
+    private T val2;
+    public void set(N val , T val2){
+         this.val = val;
+         this.val2 = val2;
+    }
+    public double get(){
+     return val.doubleValue()+val2.doubleValue();
+    }
+}   
+public class Main{
+	public static void main(String[] args) {
+	
+	 BIT<Integer,Integer> ob1 = new BIT<>();
+	 ob1.set(2422,345);
+     System.out.println(ob1.get());
+	 
+	 
+	 BIT<Float,Double> ob2 = new BIT<>();
+	 ob2.set(24.45f,24.67);
+	 System.out.println(ob2.get());
+	}
+}
+
+
+
+ADDING VALUES IN AN ARRAY USING GENRIC CLASS
+
+import java.util.*;
+class BIT<T>{
+    private int arr_size;
+    private T arr[];
+   BIT(int size){
+       arr=(T[]) new Object[size];
+       arr_size = size;
+   }
+   
+   public  void add(int i , T val){
+       arr[i] = val;
+   }
+   
+   public void get(){
+       System.out.println(Arrays.toString(arr));
+   }
+}   
+public class Main{
+	public static void main(String[] args) {
+	
+	 BIT<Integer> ob1 = new BIT<>(5);
+	 ob1.add(0,10);
+	 ob1.add(1,90);
+	 ob1.add(2,70);
+	 ob1.add(3,60);
+	 ob1.add(4,77);
+	 ob1.get();
+	}
+}

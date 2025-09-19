@@ -1,0 +1,120 @@
+Day 12
+
+ADVANCED JAVA - BIT MANUPILATION
+
+EXAMPLE PROGRAM
+
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+	    Scanner s = new Scanner(System.in);
+	    int n = s.nextInt();
+	    if((n&1)==1){----------------------------------------->bitwise and operator if the last digit is 1 then it is odd if 0 even
+	        System.out.println("odd");
+	    }
+	    else{
+		System.out.println("Even");
+	}
+}
+}
+
+
+LEFT SHIFT OPEARTOR 
+
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+	    Scanner s = new Scanner(System.in);
+	    int n = s.nextInt();-------------------------------->5-0101
+	    int i = s.nextInt();-------------------------------->1 - 0001
+	    int num = (n+(1<<i));-------------------------------> LEFT SHIFT 1 - 0010=2 => 5+2 = 7
+	    {
+		System.out.println(num);
+	}
+}
+}
+
+
+USING XOR CHANGE THE BIT INDEX -> 12 = 1100 --> SET THE SECOND INDEX AS 0 -> 1000 WHICH IS 8              XOR -> same = 0 , different =1
+
+
+1100-->12
+0100--->1<<I i=2
+----
+1000 ---> 8
+----
+
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+	    Scanner s = new Scanner(System.in);
+	    int n = s.nextInt();
+	    int i = s.nextInt();
+	    int num = (n^(1<<i));
+	    {
+		System.out.println(num);
+	}
+}
+} 
+
+CHCECKING WHEATHER THE BIT IS ON
+
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+	    Scanner s = new Scanner(System.in);
+	    int n = s.nextInt();
+	    int i = s.nextInt();----------------------------->index of bit
+	   if( (n & (1<<i))==0){
+		System.out.println("Off");
+	    }
+	else
+	System.out.println("On");
+}
+}
+
+
+DECIMAL TO BINARY
+
+
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+	    Scanner s = new Scanner(System.in);
+	    int n = s.nextInt();
+	    StringBuilder bin = new StringBuilder();
+	    while(n>=1){
+	      bin.append(""+n%2);
+	        n/=2;
+	    }
+	    
+	    System.out.print(bin.reverse());
+}
+}
+
+
+COUNT THE ON BITS IN NUMBER
+
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+	    Scanner s = new Scanner(System.in);
+	    int a = s.nextInt();
+	    int count = 0;
+	    while(a!=0){
+	      a=(a&a-1);
+	      count++;
+	    }
+	    
+	    System.out.print(count);
+}
+}
+
+
+

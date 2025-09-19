@@ -1,0 +1,80 @@
+high end training
+
+java key features -  simple and object oriented
+                     platform independent(WORA)
+                     secured & robust
+                     Multithreaded
+                     automatic memory management
+         
+ 
+no need object for calling
+main - should be first executable method
+String args[] - insist to accept the input
+
+LITERALS - numeric
+           character
+           String
+           Boolean
+           null
+Data types - primitive & non-primitive datatype
+
+primitive - integers              non-primitive - String
+            float                                 Array
+            char                                  list
+            Boolean                               set 
+                                                  Stack
+                                                  vector
+
+
+byte allocation
+
+byte - 8 bits - -128 to 127
+short - 16 bits - -32768 to 32767
+int - 32 bits - -2^31 to 2^31-1
+long - 64 bits - -2^63 to 2^63-1
+float - 32 bits - 1.4e-045 to 3.4e+038
+double - 64 bits - 4.9e-324 to 1.8e+308
+char - 16  bits - 0 to 65,535
+Boolean - 1 bit - true or false
+
+
+METHODS
+
+nextInt()
+nextFloat()
+nextBoolean()
+nextLine()
+next()
+nextByte()
+nextDouble()
+nextShort()
+  
+TWO CONVERSION OF DATA TYPES
+
+explicit typecasting and implicit typecasting
+
+narrow conversion - large data type stores in small datatype eg: double to int
+wideing conversion -small data type stores in large datatype eg: int to double
+
+
+ADD ZERO BEFORE OUTPUT
+
+System.out.println("%05d",num);
+input = 12
+output = 00012
+
+BASCIC OPERATORS PROCEDURE 
+
+* / % - equal importance (start from left)
++ - , proceed after the * / %
+
+small no / large no = 0;
+small no % large no = small no. 
+
+operator preference 
+
+arithmetic operator
+relational operator
+logical operator
+
+Bitwise operators -  >> , << , & , || , ^ , 
